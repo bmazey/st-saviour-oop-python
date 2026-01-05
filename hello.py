@@ -1,24 +1,20 @@
-from animal import Animal
-from mammal import Mammal
-from reptile import Reptile
-from platypus import Platypus
+from order import Order
 
 if __name__ == '__main__':
+    # imagine we're at a drive-thru
+    my_order = Order()
+    my_order.add_item('toasted vanilla latte')
+    my_order.add_item('chocolate croissant')
+    my_order.add_item('strawberry banana parfait')
+    my_order.price = 30.17
 
-    # isinstance
-    perry = Platypus('Perry', 0)
-    print(perry.eat('shrimp'))
-    print(perry.sleep())
+    jolibee = Order()
+    jolibee.add_item('honey bbq fried chicken tenders 6pc')
+    jolibee.add_item('spaghetti')
+    jolibee.add_item('XL sprite')
+    jolibee.price = 35.24
 
-    assert perry.warm_blooded
-    assert perry.venomous
+    print('starbucks order: ' + str(my_order))
+    print('jolibee order: ' + str(jolibee))
 
-    assert isinstance(perry, Animal)
-    assert isinstance(perry, Mammal)
-    assert isinstance(perry, Platypus)
-
-    iggy = Reptile('Iggy')
-    print(iggy.sleep())
-
-    assert isinstance(iggy, Animal)
-    assert isinstance(iggy, Reptile)
+    print('combination order: ' + str(my_order + jolibee))
